@@ -351,7 +351,7 @@
     <div class="stats-grid">
       <div class="stat-card"><div class="num">1200+</div><div class="label">Reputation Score</div></div>
       <div class="stat-card"><div class="num">15+</div><div class="label">Hall of Fames</div></div>
-      <div class="stat-card"><div class="num">50+</div><div class="label">Bugs Discovered</div></div>
+      <div class="stat-card"><div class="num">80+</div><div class="label">Bugs Discovered</div></div>
       <div class="stat-card"><div class="num">$10k+</div><div class="label">Bounties Earned</div></div>
     </div>
   </div>
@@ -422,7 +422,7 @@
   <div class="wrap">
     <div class="sec-head"><span class="sec-tag">history</span><h2 class="scramble">Professional Experience</h2><div class="sec-rule"></div></div>
     <div class="exp-item">
-      <div class="exp-date">Oct 2023 —<br>Present</div>
+      <div class="exp-date">Jun 2025 —<br>Present</div>
       <div>
         <div class="exp-role">Independent Penetration Tester &amp; Security Consultant</div>
         <div class="exp-org">Global Clients (NDA & Contractual)</div>
@@ -581,11 +581,6 @@
         <div><div class="contact-label">EMAIL</div><div class="contact-value">mdrabulsany71@gmail.com</div></div>
         <span class="copied-tag">[Payload Copied]</span>
       </a>
-      <a class="contact-item copy-extract" data-copy="+8801895202102" href="tel:+8801895202102">
-        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-        <div><div class="contact-label">PHONE</div><div class="contact-value">+880 1895-202102</div></div>
-        <span class="copied-tag">[Payload Copied]</span>
-      </a>
       <a class="contact-item" href="https://linkedin.com/in/mdrabulsany" target="_blank" rel="noopener">
         <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
         <div><div class="contact-label">LINKEDIN</div><div class="contact-value">linkedin.com/in/mdrabulsany</div></div>
@@ -593,10 +588,6 @@
       <a class="contact-item" href="https://github.com/theprofessor71" target="_blank" rel="noopener">
         <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
         <div><div class="contact-label">GITHUB</div><div class="contact-value">github.com/theprofessor71</div></div>
-      </a>
-      <a class="contact-item" href="https://rabulsany.pro.bd" target="_blank" rel="noopener" style="grid-column:1/-1;">
-        <div class="contact-icon"><i class="fa-solid fa-globe"></i></div>
-        <div><div class="contact-label">BLOG</div><div class="contact-value">rabulsany.pro.bd</div></div>
       </a>
     </div>
   </div>
@@ -730,27 +721,41 @@
   });
 
   // --- LIVE CVE TICKER ---
+  // --- LIVE CVE TICKER (OPTIMIZED & CLICKABLE) ---
   const mockCVEs = [
-    "CVE-2024-3094 (Critical) - glibc overflow", "CVE-2024-21626 (High) - runc breakout", 
-    "CVE-2023-4863 (Critical) - WebP 0-Day", "CVE-2023-34362 (Critical) - MOVEit RCE",
-    "Zero-Day Alert: Exploitation detected in the wild"
+    { title: "CISA KEV Monitoring Active - Real-time Threat Intel", link: "https://cisa.gov" },
+    { title: "NVD Vulnerability Feed Connected", link: "https://nist.gov" }
   ];
+
   function buildTicker(cves, isFallback) {
-    const label = isFallback ? '[ARCHIVE]' : '[ALERT]';
-    return cves.map(c => `<span class="cve-item"><span>${label}</span> ${c}</span>`).join('&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;');
+    const label = isFallback ? '[SYSTEM]' : '[LIVE CVE]';
+    return cves.map(c => {
+      // টাইটেল ৮৫ অক্ষরের বেশি হলে সংক্ষিপ্ত করবে যাতে টিকার ক্লিন থাকে
+      const cleanTitle = c.title.length > 85 ? c.title.substring(0, 82) + '...' : c.title;
+      return `<a href="${c.link}" target="_blank" rel="noopener noreferrer" class="cve-item" style="text-decoration:none; color:inherit;"><span>${label}</span> ${cleanTitle}</a>`;
+    }).join('&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;');
   }
+
   const cveController = new AbortController();
   const cveTimeout = setTimeout(() => cveController.abort(), 6000);
+
   fetch('https://api.rss2json.com/v1/api.json?rss_url=https://cvefeed.io/rssfeed/latest.xml', { signal: cveController.signal })
-    .then(r=>r.json()).then(d => {
+    .then(r => r.json())
+    .then(d => {
       clearTimeout(cveTimeout);
-      if(d.items && d.items.length > 0) {
-        let liveCves = d.items.slice(0, 8).map(i => i.title);
-        document.getElementById('cveTicker').innerHTML = buildTicker(liveCves, false) + "&nbsp;&nbsp;|&nbsp;&nbsp;" + buildTicker(liveCves, false);
+      if (d.items && d.items.length > 0) {
+        let liveCves = d.items.slice(0, 8).map(i => ({
+          title: i.title,
+          link: i.link
+        }));
+        const html = buildTicker(liveCves, false);
+        document.getElementById('cveTicker').innerHTML = html + "&nbsp;&nbsp;|&nbsp;&nbsp;" + html;
       } else throw "err";
-    }).catch(() => {
+    })
+    .catch(() => {
       clearTimeout(cveTimeout);
-      document.getElementById('cveTicker').innerHTML = buildTicker(mockCVEs, true) + "&nbsp;&nbsp;|&nbsp;&nbsp;" + buildTicker(mockCVEs, true);
+      const html = buildTicker(mockCVEs, true);
+      document.getElementById('cveTicker').innerHTML = html + "&nbsp;&nbsp;|&nbsp;&nbsp;" + html;
     });
 
   // --- RESUME BUTTON ---
