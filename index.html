@@ -730,8 +730,8 @@
   function buildTicker(cves, isFallback) {
     const label = isFallback ? '[SYSTEM]' : '[LIVE CVE]';
     return cves.map(c => {
-      // টাইটেল ৮৫ অক্ষরের বেশি হলে সংক্ষিপ্ত করবে যাতে টিকার ক্লিন থাকে
-      const cleanTitle = c.title.length > 85 ? c.title.substring(0, 82) + '...' : c.title;
+      // টাইটেল ৮০ অক্ষরের বেশি হলে সংক্ষিপ্ত করবে যাতে টিকার ক্লিন থাকে
+      const cleanTitle = c.title.length > 80 ? c.title.substring(0, 82) + '...' : c.title;
       return `<a href="${c.link}" target="_blank" rel="noopener noreferrer" class="cve-item" style="text-decoration:none; color:inherit;"><span>${label}</span> ${cleanTitle}</a>`;
     }).join('&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;');
   }
