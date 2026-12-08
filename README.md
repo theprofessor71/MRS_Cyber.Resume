@@ -1,4 +1,4 @@
-# 🛡️ Md. Rabul Sany — Offensive Security Portfolio
+# Md. Rabul Sany — Offensive Security Portfolio
 
 Live Portfolio: **[rabulsany.pro.bd](https://rabulsany.pro.bd)**
 
