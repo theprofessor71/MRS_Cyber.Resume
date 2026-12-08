@@ -12,5 +12,5 @@ Terminal-inspired personal portfolio showcasing my work in **Vulnerability Asses
 
 ## Connect
 - **Portfolio:** [rabulsany.pro.bd](https://rabulsany.pro.bd)
-- **LinkedIn:** [https://linkedin.com](https://linkedin.com)
+- **LinkedIn:** [mdrabulsany](https://www.linkedin.com/in/mdrabulsany)
 - **Email:** mdrabulsany71@gmail.com
